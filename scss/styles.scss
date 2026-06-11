@@ -8,7 +8,7 @@ $azul-dark:#003d66;
 $amarillo:      #F5D13A;
 $color-bg:          #F8F8F8;
 $color-white:       #ffffff;
-$color-text:        #1a2a3a;
+$color-text:        #303030;
 $color-text-muted:  #5a6e7e;
 $color-text-light:  #9aabb8;
 $color-border:      rgba(0, 83, 136, 0.1);
@@ -89,7 +89,7 @@ img { max-width: 100%; display: block; }
   &__help {
     font-family: $font-body;
     font-size: 1rem;
-    color: white;
+    color: $color-white;
     transition: $transition;
     font-weight:500;
     &:hover { color: $amarillo; }
@@ -106,7 +106,7 @@ img { max-width: 100%; display: block; }
     border: none;
     cursor: pointer;
     transition: $transition;
-    &:hover { background: darken($amarillo, 8%); }
+    &:hover { background: $color-white; }
   }
 }
 
@@ -125,68 +125,82 @@ img { max-width: 100%; display: block; }
     box-shadow: 0 4px 20px rgba(0,83,136,0.08);
   }
 
-&__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 0;
-  gap: 24px; // ← agregar gap entre logo, menú y buscador
-}
-
-  &__logo {
-    height: 56px;
-    width: auto;
-  }
-
-  &__menu {
+  &__inner {
     display: flex;
     align-items: center;
-    gap: 32px;
-    list-style: none;
+    justify-content: space-between;
+    padding: 12px 0;
+    gap: 24px;
   }
 
-  &__search {
+&__logo {
+  height: 56px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+&__container {
+  max-width: 100%;
+  padding: 0 24px;
+}
+
+&__menu {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-evenly;
+  flex: 1;
+  list-style: none;
 }
 
-&__search-input {
-  width: 0;
-  opacity: 0;
-  border: none;
-  border-bottom: 2px solid $azul;
-  padding: 4px 8px;
-  font-family: $font-body;
-  font-size: 0.875rem;
-  color: $color-text;
-  background: transparent;
-  outline: none;
-  transition: width 0.3s ease, opacity 0.3s ease;
-
-  &.active {
-    width: 180px;
-    opacity: 1;
-  }
-
-  &::placeholder {
-    color: $color-text-light;
-  }
+&__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 150px;
 }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__search-input {
+    width: 0;
+    opacity: 0;
+    border: none;
+    border-bottom: 2px solid $azul;
+    padding: 4px 8px;
+    font-family: $font-body;
+    font-size: 0.875rem;
+    color: $color-text;
+    background: transparent;
+    outline: none;
+    transition: width 0.3s ease, opacity 0.3s ease;
+
+    &.active {
+      width: 180px;
+      opacity: 1;
+    }
+
+    &::placeholder {
+      color: $color-text-light;
+    }
+  }
 
   &__link {
-    &__link {
-  font-family: $font-heading;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: $color-text;
-  transition: $transition;
-  white-space: normal; // ← cambiar de nowrap a normal
-  text-align: center;
-  line-height: 1.3;
-}
+    font-family: $font-heading;
+    font-size: 1rem;
+    font-weight: 500;
+    color: $azul;
+    transition: $transition;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
 
-    &:hover { color: $azul; }
+    &:hover { color: $color-text; }
   }
 
   &__search-btn {
@@ -201,97 +215,83 @@ img { max-width: 100%; display: block; }
 }
 
 // ============================================
-// HERO
+// HERO SLIDER
 // ============================================
 .hero {
   background: $color-bg;
   min-height: 580px;
-  display: flex;
-  align-items: center;
   position: relative;
   overflow: hidden;
 
-  &__bg-circle-1 {
+  &__bg {
     position: absolute;
-    right: -60px; top: -60px;
-    width: 420px; height: 420px;
-    border-radius: 50%;
-    background: rgba($azul, 0.05);
-    pointer-events: none;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
   }
 
-  &__bg-circle-2 {
+  &__overlay {
     position: absolute;
-    left: 200px; bottom: -80px;
-    width: 300px; height: 300px;
-    border-radius: 50%;
-    background: rgba($amarillo, 0.12);
-    pointer-events: none;
+    inset: 0;
+    z-index: 0;
   }
 
-  &__inner {
-    display: flex;
-    align-items: center;
-    gap: 48px;
-    padding: 60px 0;
+  &__slider {
     position: relative;
     z-index: 1;
+    width: 100%;
   }
+
+&__slide {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  position: relative;  // ← agrega esto
+
+  &.active {
+    opacity: 1;
+    height: auto;
+    overflow: visible;
+    pointer-events: auto;
+  }
+}
+
+&__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+&__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 60px 5%;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
   &__image-wrap {
     flex: 0 0 auto;
-    position: relative;
-    width: 280px;
-    height: 380px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-  }
-
-  &__circle {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 230px; height: 230px;
-    border-radius: 50%;
-    background: $amarillo;
+    width: 380px;
   }
 
   &__image {
-    position: relative;
-    z-index: 2;
-    width: 260px;
-    height: 360px;
-    object-fit: cover;
-    border-radius: $radius-lg;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   &__content { flex: 1; }
-
-  &__pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba($azul, 0.08);
-    padding: 6px 14px;
-    border-radius: 100px;
-    margin-bottom: 20px;
-
-    span {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: $azul;
-    }
-
-    p {
-      font-family: $font-heading;
-      font-size: 12px;
-      font-weight: 500;
-      color: $azul;
-      letter-spacing: 0.06em;
-    }
-  }
 
   &__title {
     font-family: $font-heading;
@@ -325,34 +325,54 @@ img { max-width: 100%; display: block; }
     gap: 16px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 40px;
   }
 
-  &__stats {
+  &__dots {
     display: flex;
-    gap: 32px;
-    padding-top: 32px;
-    border-top: 1px solid rgba($azul, 0.12);
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0 32px;
+    z-index: 1;
   }
 
-  &__stat-divider {
-    width: 1px;
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba($azul, 0.3);
+    cursor: pointer;
+    transition: $transition;
+    &.active { background: $azul; transform: scale(1.3); }
+  }
+
+ &__arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba($color-white, 0.7);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: $transition;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $azul;
+  backdrop-filter: blur(4px);
+
+  &:hover {
     background: rgba($azul, 0.15);
-  }
-
-  &__stat-num {
-    font-family: $font-heading;
-    font-size: 1.4rem;
-    font-weight: 600;
     color: $azul;
-    margin-bottom: 2px;
   }
 
-  &__stat-label {
-    font-family: $font-body;
-    font-size: 0.8rem;
-    color: $color-text-light;
-  }
+  &--prev { left: 16px; }
+  &--next { right: 16px; }
+}
 }
 
 // ============================================

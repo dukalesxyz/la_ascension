@@ -32,19 +32,19 @@
 
   <!-- ======== NAVBAR ======== -->
   <nav class="navbar" id="navbar" aria-label="Navegación principal">
-    <div class="container">
+    <div class="navbar__container">
       <div class="navbar__inner">
         <a href="/">
-          <img src="assets/logo.png" alt="La Ascensión S.A." class="navbar__logo" />
+          <img src="assets/img/logo_ascension.png" alt="La Ascensión S.A." class="navbar__logo" />
         </a>
         <ul class="navbar__menu">
-          <li><a href="#" class="navbar__link">Nosotros</a></li>
-          <li><a href="#" class="navbar__link">Previsión Exequial Personas</a></li>
-          <li><a href="#" class="navbar__link">Previsión Exequial Mascotas</a></li>
-          <li><a href="#" class="navbar__link">Previsión Exequial Empresas</a></li>
-          <li><a href="#" class="navbar__link">Servicios Funerarios</a></li>
-          <li><a href="#" class="navbar__link">Obituarios</a></li>
-          <li><a href="#" class="navbar__link">Seguros La Ascensión</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Nosotros</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Previsión Exequial Personas</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Previsión Exequial Mascotas</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Previsión Exequial Empresas</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Servicios Funerarios</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Obituarios</a></li>
+          <li class="navbar__item"><a href="#" class="navbar__link">Seguros La Ascensión</a></li>
         </ul>
         <div class="navbar__search" role="search">
           <button
@@ -66,51 +66,82 @@
     </div>
   </nav>
 
-  <!-- ======== HERO ======== -->
-  <section class="hero">
-    <div class="hero__bg-circle-1" aria-hidden="true"></div>
-    <div class="hero__bg-circle-2" aria-hidden="true"></div>
-    <div class="container">
+<!-- ======== HERO SLIDER ======== -->
+<section class="hero">
+
+  <div class="hero__slider">
+
+    <!-- Slide 1 -->
+    <div class="hero__slide active">
+      <div class="hero__bg" style="background-image: url('assets/img/slider1_back.png')"></div>
       <div class="hero__inner">
-
         <div class="hero__image-wrap">
-          <div class="hero__circle" aria-hidden="true"></div>
-          <img src="assets/hero-team.png" alt="Equipo La Ascensión" class="hero__image" />
+          <img src="assets/img/slider1.png" alt="Equipo La Ascensión" class="hero__image" />
         </div>
-
         <div class="hero__content">
-          <div class="hero__pill" aria-hidden="true">
-            <span></span>
-            <p>Protección exequial integral</p>
-          </div>
           <h1 class="hero__title">La Ascensión S.A.</h1>
           <h2 class="hero__subtitle">Un legado construido<br>con humanidad</h2>
           <p class="hero__text">En La Ascensión creemos en el valor de acompañar con humanidad. Por eso ofrecemos protección exequial y apoyo integral, cuidando a las personas y sus familias en cada etapa.</p>
           <div class="hero__actions">
             <a href="#servicios" class="btn btn--primary">Ver más</a>
-            <a href="#contacto" class="btn btn--outline">Contáctanos</a>
-          </div>
-          <div class="hero__stats" aria-label="Cifras destacadas">
-            <div>
-              <p class="hero__stat-num">+160.000</p>
-              <p class="hero__stat-label">Clientes</p>
-            </div>
-            <div class="hero__stat-divider" aria-hidden="true"></div>
-            <div>
-              <p class="hero__stat-num">+1.190.000</p>
-              <p class="hero__stat-label">Beneficiarios</p>
-            </div>
-            <div class="hero__stat-divider" aria-hidden="true"></div>
-            <div>
-              <p class="hero__stat-num">93%</p>
-              <p class="hero__stat-label">Satisfacción</p>
-            </div>
           </div>
         </div>
-
       </div>
     </div>
-  </section>
+
+    <!-- Slide 2 -->
+    <div class="hero__slide">
+      <div class="hero__bg" style="background-image: url('assets/img/slider2_back.png')"></div>
+      <div class="hero__inner">
+        <div class="hero__image-wrap">
+          <img src="assets/img/slider2.png" alt="Slide 2" class="hero__image" />
+        </div>
+        <div class="hero__content">
+          <h1 class="hero__title">Elige La Ascensión S.A.</h1>
+          <h2 class="hero__subtitle">Implementamos estrategias de innovación que nos permiten estar siempre a la vanguardia.</h2>
+          <p class="hero__text">Como muestra de nuestro posicionamiento en la industria, pertenecemos al Comité Nacional de Servicios Funerarios de FENALCO, la Red Exequial Nacional, la Red Cívica Empresarial de la Dirección de Investigación Criminal e Interpol (DIJIN), la Red VUELVE y la Asociación Latinoamericana de Parques, Cementerios y Servicios Exequiales (ALPAR), conformada por las empresas más reconocidas en el sector funerario a nivel mundial.</p>
+          <div class="hero__actions">
+            <a href="#" class="btn btn--primary">Ver más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero__slide">
+      <div class="hero__bg" style="background-image: url('assets/img/slider3_back.png')"></div>
+      <div class="hero__inner">
+        <div class="hero__image-wrap">
+          <img src="assets/img/slider3.png" alt="Slide 3" class="hero__image" />
+        </div>
+        <div class="hero__content">
+          <h1 class="hero__title">Mascoplan</h1>
+          <h2 class="hero__subtitle">¿Por qué elegirnos?</h2>
+          <p class="hero__text">Porque tu mascota merece lo mejor. Con más de 20 años de experiencia, en Mascoplan nos dedicamos a brindar tranquilidad y cariño a cada uno de nuestros clientes.</p>
+          <div class="hero__actions">
+            <a href="#" class="btn btn--primary">Ver más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- cierra hero__slider -->
+
+  <!-- Controles -->
+  <div class="hero__dots">
+    <button class="hero__dot active" data-index="0"></button>
+    <button class="hero__dot" data-index="1"></button>
+    <button class="hero__dot" data-index="2"></button>
+  </div>
+
+  <button class="hero__arrow hero__arrow--prev">
+  <i class="ti ti-chevron-left"></i>
+  </button>
+  <button class="hero__arrow hero__arrow--next">
+  <i class="ti ti-chevron-right"></i>
+  </button>
+
+</section>
 
   <!-- ======== SERVICIOS ======== -->
   <section class="services" id="servicios" aria-labelledby="services-title">

@@ -89,3 +89,25 @@ if (statsSection) {
 
   statsObserver.observe(statsSection);
 }
+
+// --- Slider Hero ---
+const slides = document.querySelectorAll('.hero__slide');
+const dots   = document.querySelectorAll('.hero__dot');
+const prev   = document.querySelector('.hero__arrow--prev');
+const next   = document.querySelector('.hero__arrow--next');
+let current  = 0;
+
+function goTo(index) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = (index + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+}
+
+prev.addEventListener('click', () => goTo(current - 1));
+next.addEventListener('click', () => goTo(current + 1));
+dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+// Auto-play cada 5 segundos
+setInterval(() => goTo(current + 1), 5000);
